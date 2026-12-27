@@ -11,10 +11,19 @@ START, SLOT, SLOTS = 4.0, 0.7, 16  # the cameras take turns after the routing
 END = START + SLOT * SLOTS
 LEVELS = {7: (0, 1, 0, 1), 11: (0, 0, 1, 1), 12: (1, 1, 0, 0)}  # per camera
 
-W, H = 840, 420
 BX, BY, BW, BH = 130, 36, 230, 285   # IVPort board
-SX, SY = 400, 308                    # Samur board
-PX = 676                             # Raspberry Pi on it
+
+
+def layout(narrow):
+    """Everything beside the IVPort, or below it with larger text for phones."""
+    global W, H, FS, SX, SY, PX, GX, GY, FX, CABLE
+    W, H, FS = (434, 764, (16, 13)) if narrow else (840, 420, (13, 10))
+    SX, SY = (8, 394) if narrow else (400, 308)     # Samur board
+    PX = SX + 276                                   # Raspberry Pi on it
+    GX, GY = (4, 516) if narrow else (400, 0)       # select lines
+    FX = GX + 170                                   # frames
+    CABLE = "" if narrow else "H380V272"
+
 
 THEMES = {
     "light": dict(ink="#1f2328", mute="#59636e", line="#c3cbd4", metal="#e4e8ed", deep="#aab4bf",
@@ -74,8 +83,8 @@ def draw(c):
     o, css = [], []
     add = o.append
     css += [
-        "text{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;fill:%s}" % c["mute"],
-        ".t{fill:%s;font-weight:600}.s{font-size:10px}" % c["ink"],
+        "text{font:%dpx ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;fill:%s}" % (FS[0], c["mute"]),
+        ".t{fill:%s;font-weight:600}.s{font-size:%dpx}" % (c["ink"], FS[1]),
         "@keyframes flow{to{stroke-dashoffset:-12}}.flow{animation:flow .5s linear infinite}",
         keys("parts", "opacity", [(0, 0), (0.5, 1), (15.4, 1), (15.9, 0), (T, 0)]),
         keys("silk", "opacity", [(0, 0), (3.5, 0), (3.9, 1), (15.4, 1), (15.9, 0), (T, 0)]),
@@ -157,7 +166,7 @@ def draw(c):
     add('<g class="silk">')
     text(16, 58, "CAM1", 'class="s"'); text(16, 280, "CAM3", 'class="s"')
     text(50, 68, "CAM2", 'class="s"'); text(50, 269, "CAM4", 'class="s"')
-    text(192, 198, "INPUT", 'class="s"'); text(178, 273, "cluster", 'class="s"')
+    text(188, 198, "INPUT", 'class="s"'); text(172, 273, "cluster", 'class="s"')
     add("</g></g>")
     cable(0); cable(2)
     for k, (y, _) in enumerate(cams):
@@ -188,24 +197,24 @@ def draw(c):
     for i in range(20):
         for y in (76, 82):
             add(f'<circle cx="{f(PX + 17 + 4.4 * i)}" cy="{SY - 6 + y}" r="1.4" fill="{c["mute"]}"/>')
-    text(PX - 4, SY - 12, "Raspberry Pi", 'class="t"')
-    ribbon(f"M{BX + 214} 180H380V272H{PX + 106}V{SY + 12}", 14, "run")
+    text(PX + 96, SY - 12, "Raspberry Pi", 'class="t" text-anchor="end"')
+    ribbon(f"M{BX + 214} 180{CABLE}H{PX + 106}V{SY + 12}", 14, "run")
     rect(PX + 95, SY + 8, 22, 8, c["metal"], c["ink"], 'rx="1"')
 
     # Select lines
-    gx, gw = 432, 108
-    text(SX, 24, "GPIO select", 'class="t"')
+    gx, gw = GX + 32, 108
+    text(GX, GY + 24, "GPIO select", 'class="t"')
     add(f'<clipPath id="w"><rect class="wipe" width="{gw}" height="{H}"/></clipPath>')
     for n, (p, lv) in enumerate(LEVELS.items()):
-        y = 88 + 56 * n
+        y = GY + 88 + 56 * n
         d, dx = f"M0 {y - 30 * lv[0]}", gw / SLOTS
         for i in range(SLOTS):
             d += f"V{y - 30 * lv[i % 4]}H{f((i + 1) * dx)}"
-        text(SX, y - 9, f"{p}")
+        text(GX, y - 9, f"{p}")
         add(f'<g transform="translate({gx} 0)"><path d="M0 {y + 6}H{gw}" stroke="{c["line"]}"/><path d="{d}" fill="none" stroke="{c["on"]}" stroke-width="1.8" stroke-opacity=".25"/><g clip-path="url(#w)"><path d="{d}" fill="none" stroke="{c["on"]}" stroke-width="2"/></g></g>')
 
     # Frames: every camera looks at its own turning part
-    text(570, 24, "frames", 'class="t"')
+    text(FX, GY + 24, "frames", 'class="t"')
     body = f'fill="{c["paper"]}" stroke="{c["ink"]}" stroke-width="2" stroke-linejoin="round"'
     hub = f'<circle r="4" fill="{c["ink"]}"/>'
     def ring(n, d, extra=body):
@@ -217,7 +226,7 @@ def draw(c):
         ring(3, "M-3-4C-15-14-12-32 1-34C9-28 8-14 3-4Z") + f'<circle r="7" {body}/>' + hub,
     )
     for k, part in enumerate(parts):
-        x, y = 570 + 132 * (k % 2), 36 + 106 * (k // 2)
+        x, y = FX + 132 * (k % 2), GY + 36 + 106 * (k // 2)
         rect(x, y, 124, 98, c["metal"], c["line"], 'rx="3"')
         add(f'<g class="f{k}"><g transform="translate({x + 62} {y + 50})">')
         add(f'<circle r="40" fill="{c["paper"]}" stroke="{c["deep"]}" stroke-width="1.5" stroke-dasharray="2 4"/>')
@@ -232,5 +241,7 @@ def draw(c):
 
 
 OUT.mkdir(exist_ok=True)
-for name, theme in THEMES.items():
-    (OUT / f"ivport-{name}.svg").write_text(draw(theme), encoding="utf-8")
+for narrow in (False, True):
+    layout(narrow)
+    for name, theme in THEMES.items():
+        (OUT / f"ivport-{'narrow-' * narrow}{name}.svg").write_text(draw(theme), encoding="utf-8")
