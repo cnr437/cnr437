@@ -15,13 +15,19 @@ Mechatronics engineer on Earth. I like making things move. I co-founded [Ivmech 
 - **[Face-tracking servo](https://github.com/cnr437/face-tracking-servo)** (2010): a camera that keeps a face centered, with OpenCV and a Kalman filter
 
 ### Vision on Raspberry Pi
-- **[IVPort V2](https://github.com/ivmech/ivport-v2)**: a multiplexer that puts up to 16 camera modules on one CSI port
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cnr437/cnr437/main/assets/ivport-dark.svg">
+  <img src="https://raw.githubusercontent.com/cnr437/cnr437/main/assets/ivport-light.svg" width="100%" alt="Animation: an IVPort board routes its own traces, then switches four cameras onto one Raspberry Pi camera port while a Samur board clicks its relays">
+</picture>
+
+- **[IVPort](https://github.com/ivmech/ivport)** and **[IVPort V2](https://github.com/ivmech/ivport-v2)**: multiplexers that put up to 16 camera modules on one CSI port
 - **[IVPort Stereo CM](https://github.com/ivmech/ivport-stereo-cm)**: a Compute Module carrier with two synchronized cameras
 - **[PitFusion](https://github.com/ivmech/pitfusion)**: thermal and visible cameras in one module
 
 ### Boards and measurement
-- **[Samur](https://github.com/ivmech/samur_mainboard)**: a relay and I/O board for Raspberry Pi, with a [Python module](https://github.com/ivmech/samur)
-- **[IViny](https://github.com/ivmech/iviny)**: a small USB data acquisition device built on an ATtiny85
+- **[Samur](https://github.com/ivmech/samur_mainboard)**: a relay and I/O board for Raspberry Pi, with a [Python module](https://github.com/ivmech/samur) and an [MQTT daemon](https://github.com/ivmech/SamurMQTT)
+- **[IViny](https://github.com/ivmech/iviny)**: a small USB data acquisition device built on an ATtiny85, with a [PC scope](https://github.com/ivmech/iviny-scope)
+- **[x-IMU-Python](https://github.com/ivmech/x-IMU-Python)**: Python modules for reading the x-IMU inertial sensor
 
 ### Robots
 - **[Robin M1 for Android](https://github.com/ivmech/robin-m1-android)**: the Robstep Robin M1 app, brought back to current Android versions
