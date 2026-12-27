@@ -11,6 +11,8 @@ Mechatronics engineer on Earth. I like making things move. I co-founded [Ivmech 
 
 ### Control
 - **[ivPID](https://github.com/ivmech/ivPID)**: a PID controller for Python in one file, with no dependencies
+- **[Analog PID light tracker](https://github.com/cnr437/analog-pid-light-tracker)** (2010): a 2-axis turret that follows light, with the PID built from op-amps
+- **[Face-tracking servo](https://github.com/cnr437/face-tracking-servo)** (2010): a camera that keeps a face centered, with OpenCV and a Kalman filter
 
 ### Vision on Raspberry Pi
 - **[IVPort V2](https://github.com/ivmech/ivport-v2)**: a multiplexer that puts up to 16 camera modules on one CSI port
@@ -23,3 +25,5 @@ Mechatronics engineer on Earth. I like making things move. I co-founded [Ivmech 
 
 ### Robots
 - **[Robin M1 for Android](https://github.com/ivmech/robin-m1-android)**: the Robstep Robin M1 app, brought back to current Android versions
+
+Also: BLDC motor test software, CAD automation for CATIA and Inventor, and a few Android apps for our own hardware.
