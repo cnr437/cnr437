@@ -1,0 +1,25 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cnr437/cnr437/main/assets/servo-dark.svg">
+  <img src="https://raw.githubusercontent.com/cnr437/cnr437/main/assets/servo-light.svg" width="100%" alt="Animation: a brushless motor moves an arm to its setpoint through a timing belt, with live plots of the arm angle and the three phase currents">
+</picture>
+
+<sub>The motion above is a real run of my PID controller, <a href="https://github.com/ivmech/ivPID">ivPID</a>, on a simulated servo. <a href="https://github.com/cnr437/cnr437/blob/main/tools/make_banner.py">See how it is made.</a></sub>
+
+# Hi, I'm Caner
+
+Mechatronics engineer on Earth. I like making things move. I co-founded [Ivmech Mechatronics](https://www.ivmech.com/), and most of my work lives at [@ivmech](https://github.com/ivmech).
+
+### Control
+- **[ivPID](https://github.com/ivmech/ivPID)**: a PID controller for Python in one file, with no dependencies
+
+### Vision on Raspberry Pi
+- **[IVPort V2](https://github.com/ivmech/ivport-v2)**: a multiplexer that puts up to 16 camera modules on one CSI port
+- **[IVPort Stereo CM](https://github.com/ivmech/ivport-stereo-cm)**: a Compute Module carrier with two synchronized cameras
+- **[PitFusion](https://github.com/ivmech/pitfusion)**: thermal and visible cameras in one module
+
+### Boards and measurement
+- **[Samur](https://github.com/ivmech/samur_mainboard)**: a relay and I/O board for Raspberry Pi, with a [Python module](https://github.com/ivmech/samur)
+- **[IViny](https://github.com/ivmech/iviny)**: a small USB data acquisition device built on an ATtiny85
+
+### Robots
+- **[Robin M1 for Android](https://github.com/ivmech/robin-m1-android)**: the Robstep Robin M1 app, brought back to current Android versions
