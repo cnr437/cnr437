@@ -1,4 +1,6 @@
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cnr437/cnr437/main/assets/servo-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/cnr437/cnr437/main/assets/servo-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cnr437/cnr437/main/assets/servo-dark.svg">
   <img src="https://raw.githubusercontent.com/cnr437/cnr437/main/assets/servo-light.svg" width="100%" alt="Animation: a brushless motor moves an arm to its setpoint through a timing belt, with live plots of the arm angle and the three phase currents">
 </picture>
@@ -16,6 +18,8 @@ Mechatronics engineer on Earth. I like making things move. I co-founded [Ivmech 
 
 ### Vision on Raspberry Pi
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cnr437/cnr437/main/assets/ivport-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/cnr437/cnr437/main/assets/ivport-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cnr437/cnr437/main/assets/ivport-dark.svg">
   <img src="https://raw.githubusercontent.com/cnr437/cnr437/main/assets/ivport-light.svg" width="100%" alt="Animation: an IVPort board routes its own traces, then switches four cameras onto one Raspberry Pi camera port while a Samur board clicks its relays">
 </picture>
