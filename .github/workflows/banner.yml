@@ -1,0 +1,20 @@
+name: Banner
+on:
+  push:
+    branches: [main]
+    paths: [tools/**, .github/workflows/banner.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone --depth 1 https://github.com/ivmech/ivPID /tmp/ivPID
+      - run: PYTHONPATH=/tmp/ivPID python3 tools/make_banner.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || (git commit -m "Draw the banner" && git push)
