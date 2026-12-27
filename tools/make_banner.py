@@ -89,7 +89,6 @@ def sector(r0, r1, a0, a1):
 
 
 # --- layout ---------------------------------------------------------------
-W, H = 840, 420
 MX, CY = 132, 150
 R1, R2 = 22, 22 * RATIO
 PITCH = 2 * pi * R1 / 14
@@ -109,9 +108,14 @@ for _ in range(50):
 D = lo
 OX = MX + D
 
-SX0, SX1 = 582, 826
-A0, A1 = 44, 200          # angle plot
-C0, C1 = 246, 344         # current plot
+
+def layout(narrow):
+    """Plots beside the servo, or below it with larger text for phones."""
+    global W, H, FS, BOX, SX0, SX1, A0, A1, C0, C1
+    W, H, FS, BOX = (530, 790, 19, 138) if narrow else (840, 420, 13, 110)
+    SX0, SX1 = (14, 516) if narrow else (582, 826)
+    A0, A1 = (466, 620) if narrow else (44, 200)    # angle plot
+    C0, C1 = (670, 760) if narrow else (246, 344)   # current plot
 
 
 def ax(t):
@@ -138,7 +142,7 @@ def draw(c):
     o = []
     add = o.append
     css = [
-        "text{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;fill:%s}" % c["mute"],
+        "text{font:%dpx ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;fill:%s}" % (FS, c["mute"]),
         ".t{fill:%s;font-weight:600}" % c["ink"],
         keyframes("out", "transform", [f"rotate({f(a)}deg)" for a, _ in ROWS]),
         keyframes("mot", "transform", [f"rotate({f(a * RATIO)}deg)" for a, _ in ROWS]),
@@ -173,14 +177,14 @@ def draw(c):
         add(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="1.5" stroke-dasharray="7 5" class="flow"/>')
     wire(f"M{f(OX)} 262V{by}", c["mute"])
     wire(f"M{f(OX - 46)} {by + bh / 2}H{f(px + 44)}", c["mute"]); arrow(px + 37, by + bh / 2, "l")
-    wire(f"M{f(px - 36)} {by + bh / 2}H{MX + 62}", c["mute"]); arrow(MX + 55, by + bh / 2, "l")
+    wire(f"M{f(px - 36)} {by + bh / 2}H{MX + BOX // 2 + 7}", c["mute"]); arrow(MX + BOX // 2, by + bh / 2, "l")
     wire(f"M{f(px)} 396V{by + bh + 8}", c["sp"])
     add(f'<path d="M{f(px)} {by + bh + 1}l-4.5 8h9Z" fill="{c["sp"]}"/>')
     for k, x in enumerate((MX - 22, MX, MX + 22)):
         add(f'<path d="M{x} {by}V262" stroke="{c["ph"][k]}" stroke-width="2.5" stroke-opacity=".3"/>')
         add(f'<path d="M{x} {by}V262" stroke="{c["ph"][k]}" stroke-width="3.5" class="i{"abc"[k]}" opacity="0"/>')
         add(f'<text x="{x + 5}" y="302" style="fill:{c["ph"][k]}">{"ABC"[k]}</text>')
-    box(MX, 110, "3-ph driver")
+    box(MX, BOX, "3-ph driver")
     box(px, 72, "ivPID")
     box(OX, 92, "encoder")
     for j, (_, a) in enumerate(STEPS):
@@ -247,7 +251,7 @@ def draw(c):
         add(f'<path d="M{SX0} {f(z)}H{SX1}" stroke="{c["line"]}"/>')
     add(f'<text x="{SX0}" y="{A0 - 14}" class="t">arm angle</text><text x="{SX1}" y="{A0 - 14}" text-anchor="end" style="fill:{c["sp"]}">setpoint</text>')
     add(f'<text x="{SX0}" y="{C0 - 14}" class="t">phase currents</text>')
-    add(f'<text x="{SX1}" y="{C1 + 20}" text-anchor="end">{f(T)} s</text><text x="{SX0}" y="{C1 + 20}">0</text>')
+    add(f'<text x="{SX1}" y="{C1 + FS + 7}" text-anchor="end">{f(T)} s</text><text x="{SX0}" y="{C1 + FS + 7}">0</text>')
     def traces(extra):
         add(f'<path d="{ang}" fill="none" stroke="{c["ink"]}" stroke-width="2.2" {extra}/>')
         for k in range(3):
@@ -264,5 +268,7 @@ def draw(c):
 
 
 OUT.mkdir(exist_ok=True)
-for name, theme in THEMES.items():
-    (OUT / f"servo-{name}.svg").write_text(draw(theme), encoding="utf-8")
+for narrow in (False, True):
+    layout(narrow)
+    for name, theme in THEMES.items():
+        (OUT / f"servo-{'narrow-' * narrow}{name}.svg").write_text(draw(theme), encoding="utf-8")
