@@ -204,15 +204,24 @@ def draw(c):
         text(SX, y - 9, f"{p}")
         add(f'<g transform="translate({gx} 0)"><path d="M0 {y + 6}H{gw}" stroke="{c["line"]}"/><path d="{d}" fill="none" stroke="{c["on"]}" stroke-width="1.8" stroke-opacity=".25"/><g clip-path="url(#w)"><path d="{d}" fill="none" stroke="{c["on"]}" stroke-width="2"/></g></g>')
 
-    # Frames: one arm, four points of view
+    # Frames: every camera looks at its own turning part
     text(570, 24, "frames", 'class="t"')
-    views = ("", "scale(1 .55)", "scale(.6 1)", "skewX(-24) scale(1 .7)")
-    for k, view in enumerate(views):
+    body = f'fill="{c["paper"]}" stroke="{c["ink"]}" stroke-width="2" stroke-linejoin="round"'
+    hub = f'<circle r="4" fill="{c["ink"]}"/>'
+    def ring(n, d, extra=body):
+        return "".join(f'<path d="{d}" transform="rotate({360 * i // n})" {extra}/>' for i in range(n))
+    parts = (
+        f'<path d="M-8 0L-5-33A5 5 0 0 1 5-33L8 0A8 8 0 0 1-8 0Z" {body}/>' + hub,
+        ring(12, "M-5-24L-3.5-34H3.5L5-24Z") + f'<circle r="26" {body}/>' + ring(3, "M0-9V-18", f'stroke="{c["ink"]}" stroke-width="7" stroke-linecap="round"') + hub,
+        f'<circle r="33" {body}/>' + ring(4, "M-12.6-30.5A33 33 0 0 1 12.6-30.5L8-19.3A21 21 0 0 0-8-19.3Z", f'fill="{c["ink"]}"') + f'<circle r="21" {body}/>' + ring(1, "M0-6V-15") + hub,
+        ring(3, "M-3-4C-15-14-12-32 1-34C9-28 8-14 3-4Z") + f'<circle r="7" {body}/>' + hub,
+    )
+    for k, part in enumerate(parts):
         x, y = 570 + 132 * (k % 2), 36 + 106 * (k // 2)
         rect(x, y, 124, 98, c["metal"], c["line"], 'rx="3"')
-        add(f'<g class="f{k}"><g transform="translate({x + 62} {y + 50}) {view} rotate({(0, 40, 160, 250)[k]})">')
-        add(f'<circle r="38" fill="{c["paper"]}" stroke="{c["deep"]}" stroke-width="1.5" stroke-dasharray="2 4"/>')
-        add(f'<g class="a{k}"><path d="M-8 0L-5-33A5 5 0 0 1 5-33L8 0A8 8 0 0 1-8 0Z" fill="{c["paper"]}" stroke="{c["ink"]}" stroke-width="2"/><circle r="3.5" fill="{c["ink"]}"/></g></g></g>')
+        add(f'<g class="f{k}"><g transform="translate({x + 62} {y + 50})">')
+        add(f'<circle r="40" fill="{c["paper"]}" stroke="{c["deep"]}" stroke-width="1.5" stroke-dasharray="2 4"/>')
+        add(f'<g class="a{k}">{part}</g></g></g>')
         text(x + 6, y + 13, f"CAM{k + 1}", 'class="s"')
         rect(x, y, 124, 98, "none", c["on"], f'rx="3" stroke-width="2" class="c{k}" opacity="0"')
 
